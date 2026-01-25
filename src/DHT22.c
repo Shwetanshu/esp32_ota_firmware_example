@@ -239,15 +239,18 @@ static void DHT22_task(void *pvParameter)
 	setDHTgpio(DHT_GPIO);
 	printf("Starting DHT task\n\n");
 
+	int ret = readDHT(); // Put into infinite loop below
+
+	errorHandler(ret); // Put into infinite loop below
 	for (;;)
 	{
 //		printf("=== Reading DHT ===\n");
-		int ret = readDHT();
+		// int ret = readDHT();
 
-		errorHandler(ret);
+		// errorHandler(ret);
 
-		printf("Hum %.1f\n", getHumidity());
-		printf("Tmp %.1f\n", getTemperature());
+		// printf("Hum %.1f\n", getHumidity());
+		// printf("Tmp %.1f\n", getTemperature());
 
 		// Wait at least 2 seconds before reading again
 		// The interval of the whole process must be more than 2 seconds

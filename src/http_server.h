@@ -13,6 +13,17 @@
 #define OTA_UPDATE_FAILED       -1
 
 /**
+ * Connection status for WiFi
+ */
+typedef enum http_server_wifi_connect_status
+{
+    NONE = 0,
+    HTTP_WIFI_STATUS_CONNECTING,
+    HTTP_WIFI_STATUS_CONNECT_FAILED,
+    HTTP_WIFI_STATUS_CONNECT_SUCCESS,
+} http_server_wifi_connect_status_e;
+
+/**
  * Messages for the HTTP monitor
  */
 typedef enum http_server_message
@@ -46,5 +57,13 @@ void http_server_stop(void);
  * Timer callback function which calls esp_restart upon successful firmware update.
  */
 void http_server_fw_update_reset_callback(void *arg);
+
+/**
+ * Sends a message to the queue
+ * @param msgID message ID from the http_server_messsage_e enum.
+ * @return pdTRUE if an item was successfully sent to the queue, otherwise pdFALSE.
+ * @note Expand the parameter list based on your requirements e.g. how you've expanded the http_serer_queue_message_t.
+ */
+BaseType_t http_server_monitor_send_message(http_server_message_e msgID);
 
 #endif /* MAIN_HTTP_SERVER_H_ */

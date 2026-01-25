@@ -6,6 +6,11 @@
 #define MAIN_WIFI_APP_H_
 
 #include "esp_netif.h"
+#include "esp_wifi_types.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/queue.h"
 
 // Wifi application settings
 #define WIFI_AP_SSID                "ESP32_AP"      // Accesspoint name
@@ -36,6 +41,7 @@ typedef enum wifi_app_message
     WIFI_APP_MSG_START_HTTP_SERVER = 0,
     WIFI_APP_MSG_CONNECTING_FROM_HTTP_SERVER,
     WIFI_APP_MSG_STA_CONNECTED_GOT_IP,
+    WIFI_APP_MSG_STA_DISCONNECTED,
 } wifi_app_message_e;
 
 /*
@@ -53,12 +59,16 @@ typedef struct wifi_app_queue_message
 *  @return pdTRUE if an item was successfully sent to the queue, otherwise pdFALSE.
 *  @note Expand the parameter list based on your requirements, eg. how you've expanded the wifi_app_queue_message_t.
 */
-// BaseType_t wifi_app_send_message(wifi_app_message_e msgID);
+BaseType_t wifi_app_send_message(wifi_app_message_e msgID);
 // ^^ declared in wifi_app.c
 
 /*
 *   Start the WiFi RTOS task
 */
 void wifi_app_start(void);
+/**
+ * Gets the wifi configuration
+ */
+wifi_config_t* wifi_app_get_wifi_config(void);
 
 #endif /* MAIN_WIFI_APP_H_ */
